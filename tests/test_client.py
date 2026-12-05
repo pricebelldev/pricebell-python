@@ -321,12 +321,12 @@ def test_401_is_never_retried(message: str, expected_calls: int) -> None:
 
 def test_nested_error_message() -> None:
     client, _ = _client(
-        lambda _r: _json({"error": {"code": "rate_limited", "message": "No credits left"}}, 402)
+        lambda _r: _json({"error": {"code": "api_limit", "message": "No credits left"}}, 402)
     )
     with pytest.raises(PriceBellAPIError) as info:
         client.get_account()
     assert info.value.error_message == "No credits left"
-    assert info.value.error_code == "rate_limited"
+    assert info.value.error_code == "api_limit"
 
 
 def test_clear_target_price_sends_null() -> None:

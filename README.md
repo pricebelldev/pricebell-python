@@ -83,7 +83,7 @@ except PriceBellAPIError as error:
 | `PriceBellConfigurationError` | Missing API key, invalid options, unsupported method, closed client. |
 | `PriceBellSerializationError` | A required parameter is missing or a value can't be sent. |
 | `PriceBellTransportError` | Network failure or timeout. |
-| `PriceBellAPIError` | Non-2xx status (`status`, `error_message`, `error_code`, `response_body`, `raw_response`). `error_code` is the API's `error.code`, such as `rate_limited` or `product_limit` (`None` when the body has none). |
+| `PriceBellAPIError` | Non-2xx status (`status`, `error_message`, `error_code`, `response_body`, `raw_response`). `error_code` is the API's `error.code`, such as `api_limit` or `product_limit` (`None` when the body has none). |
 | `PriceBellResponseDecodingError` | A success response could not be decoded. |
 
 All of them extend `PriceBellError`.
